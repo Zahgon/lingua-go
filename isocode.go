@@ -492,18 +492,14 @@ const (
 
 // GetIsoCode639_1FromValue returns the ISO 639-1 code for the given name.
 func GetIsoCode639_1FromValue(name string) IsoCode639_1 {
-	if isoCodeEnum, ok := stringToIsoCode639_1[strings.ToLower(name)]; ok {
-		return isoCodeEnum
-	}
-	return UnknownIsoCode639_1
+	_ = "STUB: not implemented"
+	return *new(IsoCode639_1)
 }
 
 // GetIsoCode639_3FromValue returns the ISO 639-3 code for the given name.
 func GetIsoCode639_3FromValue(name string) IsoCode639_3 {
-	if isoCodeEnum, ok := stringToIsoCode639_3[strings.ToLower(name)]; ok {
-		return isoCodeEnum
-	}
-	return UnknownIsoCode639_3
+	_ = "STUB: not implemented"
+	return *new(IsoCode639_3)
 }
 
 var stringToIsoCode639_1 = func() map[string]IsoCode639_1 {

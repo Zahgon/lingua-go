@@ -36,17 +36,12 @@ type detectionResult struct {
 }
 
 func newDetectionResult(startIndex, endIndex, wordCount int, language Language) detectionResult {
-	return detectionResult{startIndex, endIndex, wordCount, language}
+	_ = "STUB: not implemented"
+	return *new(detectionResult)
 }
 
-func (slice detectionResult) StartIndex() int {
-	return slice.startIndex
-}
+func (slice detectionResult) StartIndex() int { _ = "STUB: not implemented"; return 0 }
 
-func (slice detectionResult) EndIndex() int {
-	return slice.endIndex
-}
+func (slice detectionResult) EndIndex() int { _ = "STUB: not implemented"; return 0 }
 
-func (slice detectionResult) Language() Language {
-	return slice.language
-}
+func (slice detectionResult) Language() Language { _ = "STUB: not implemented"; return *new(Language) }

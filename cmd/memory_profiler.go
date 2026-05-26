@@ -18,8 +18,9 @@ package main
 
 import (
 	"fmt"
-	"github.com/pemistahl/lingua-go"
 	"runtime"
+
+	"github.com/pemistahl/lingua-go"
 )
 
 func main() {
@@ -37,6 +38,4 @@ func main() {
 	fmt.Printf("NumGC = %v\n", m.NumGC)
 }
 
-func megabytes(bytes uint64) uint64 {
-	return bytes / 1000000
-}
+func megabytes(bytes uint64) uint64 { _ = "STUB: not implemented"; return 0 }

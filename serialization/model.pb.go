@@ -22,10 +22,10 @@
 package serialization
 
 import (
+	sync "sync"
+
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
-	reflect "reflect"
-	sync "sync"
 )
 
 const (
@@ -277,31 +277,29 @@ var (
 	}
 )
 
-func (x SerializableLanguage) Enum() *SerializableLanguage {
-	p := new(SerializableLanguage)
-	*p = x
-	return p
-}
+func (x SerializableLanguage) Enum() *SerializableLanguage { _ = "STUB: not implemented"; return nil }
 
-func (x SerializableLanguage) String() string {
-	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
-}
+func (x SerializableLanguage) String() string { _ = "STUB: not implemented"; return "" }
 
 func (SerializableLanguage) Descriptor() protoreflect.EnumDescriptor {
-	return file_model_proto_enumTypes[0].Descriptor()
+	_ = "STUB: not implemented"
+	return *new(protoreflect.EnumDescriptor)
 }
 
 func (SerializableLanguage) Type() protoreflect.EnumType {
-	return &file_model_proto_enumTypes[0]
+	_ = "STUB: not implemented"
+	return *new(protoreflect.EnumType)
 }
 
 func (x SerializableLanguage) Number() protoreflect.EnumNumber {
-	return protoreflect.EnumNumber(x)
+	_ = "STUB: not implemented"
+	return *new(protoreflect.EnumNumber)
 }
 
 // Deprecated: Use SerializableLanguage.Descriptor instead.
 func (SerializableLanguage) EnumDescriptor() ([]byte, []int) {
-	return file_model_proto_rawDescGZIP(), []int{0}
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 // SerializableLanguageModel represents a statistical language model
@@ -319,63 +317,34 @@ type SerializableLanguageModel struct {
 	NgramSets   []*SerializableNgramSet `protobuf:"bytes,4,rep,name=ngram_sets,json=ngramSets,proto3" json:"ngram_sets,omitempty"`
 }
 
-func (x *SerializableLanguageModel) Reset() {
-	*x = SerializableLanguageModel{}
-	if protoimpl.UnsafeEnabled {
-		mi := &file_model_proto_msgTypes[0]
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		ms.StoreMessageInfo(mi)
-	}
-}
+func (x *SerializableLanguageModel) Reset() { _ = "STUB: not implemented"; return }
 
-func (x *SerializableLanguageModel) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
+func (x *SerializableLanguageModel) String() string { _ = "STUB: not implemented"; return "" }
 
-func (*SerializableLanguageModel) ProtoMessage() {}
+func (*SerializableLanguageModel) ProtoMessage() { _ = "STUB: not implemented"; return }
 
 func (x *SerializableLanguageModel) ProtoReflect() protoreflect.Message {
-	mi := &file_model_proto_msgTypes[0]
-	if protoimpl.UnsafeEnabled && x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
+	_ = "STUB: not implemented"
+	return *new(protoreflect.Message)
 }
 
 // Deprecated: Use SerializableLanguageModel.ProtoReflect.Descriptor instead.
 func (*SerializableLanguageModel) Descriptor() ([]byte, []int) {
-	return file_model_proto_rawDescGZIP(), []int{0}
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (x *SerializableLanguageModel) GetLanguage() SerializableLanguage {
-	if x != nil {
-		return x.Language
-	}
-	return SerializableLanguage_AFRIKAANS
+	_ = "STUB: not implemented"
+	return *new(SerializableLanguage)
 }
 
-func (x *SerializableLanguageModel) GetNgramLength() uint32 {
-	if x != nil {
-		return x.NgramLength
-	}
-	return 0
-}
+func (x *SerializableLanguageModel) GetNgramLength() uint32 { _ = "STUB: not implemented"; return 0 }
 
-func (x *SerializableLanguageModel) GetTotalNgrams() uint32 {
-	if x != nil {
-		return x.TotalNgrams
-	}
-	return 0
-}
+func (x *SerializableLanguageModel) GetTotalNgrams() uint32 { _ = "STUB: not implemented"; return 0 }
 
 func (x *SerializableLanguageModel) GetNgramSets() []*SerializableNgramSet {
-	if x != nil {
-		return x.NgramSets
-	}
+	_ = "STUB: not implemented"
 	return nil
 }
 
@@ -393,51 +362,26 @@ type SerializableNgramSet struct {
 	Ngrams      []string `protobuf:"bytes,2,rep,name=ngrams,proto3" json:"ngrams,omitempty"`
 }
 
-func (x *SerializableNgramSet) Reset() {
-	*x = SerializableNgramSet{}
-	if protoimpl.UnsafeEnabled {
-		mi := &file_model_proto_msgTypes[1]
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		ms.StoreMessageInfo(mi)
-	}
-}
+func (x *SerializableNgramSet) Reset() { _ = "STUB: not implemented"; return }
 
-func (x *SerializableNgramSet) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
+func (x *SerializableNgramSet) String() string { _ = "STUB: not implemented"; return "" }
 
-func (*SerializableNgramSet) ProtoMessage() {}
+func (*SerializableNgramSet) ProtoMessage() { _ = "STUB: not implemented"; return }
 
 func (x *SerializableNgramSet) ProtoReflect() protoreflect.Message {
-	mi := &file_model_proto_msgTypes[1]
-	if protoimpl.UnsafeEnabled && x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
+	_ = "STUB: not implemented"
+	return *new(protoreflect.Message)
 }
 
 // Deprecated: Use SerializableNgramSet.ProtoReflect.Descriptor instead.
 func (*SerializableNgramSet) Descriptor() ([]byte, []int) {
-	return file_model_proto_rawDescGZIP(), []int{1}
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
-func (x *SerializableNgramSet) GetProbability() float64 {
-	if x != nil {
-		return x.Probability
-	}
-	return 0
-}
+func (x *SerializableNgramSet) GetProbability() float64 { _ = "STUB: not implemented"; return 0 }
 
-func (x *SerializableNgramSet) GetNgrams() []string {
-	if x != nil {
-		return x.Ngrams
-	}
-	return nil
-}
+func (x *SerializableNgramSet) GetNgrams() []string { _ = "STUB: not implemented"; return nil }
 
 var File_model_proto protoreflect.FileDescriptor
 
@@ -533,12 +477,7 @@ var (
 	file_model_proto_rawDescData = file_model_proto_rawDesc
 )
 
-func file_model_proto_rawDescGZIP() []byte {
-	file_model_proto_rawDescOnce.Do(func() {
-		file_model_proto_rawDescData = protoimpl.X.CompressGZIP(file_model_proto_rawDescData)
-	})
-	return file_model_proto_rawDescData
-}
+func file_model_proto_rawDescGZIP() []byte { _ = "STUB: not implemented"; return nil }
 
 var file_model_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
 var file_model_proto_msgTypes = make([]protoimpl.MessageInfo, 2)
@@ -557,54 +496,5 @@ var file_model_proto_depIdxs = []int32{
 	0, // [0:2] is the sub-list for field type_name
 }
 
-func init() { file_model_proto_init() }
-func file_model_proto_init() {
-	if File_model_proto != nil {
-		return
-	}
-	if !protoimpl.UnsafeEnabled {
-		file_model_proto_msgTypes[0].Exporter = func(v interface{}, i int) interface{} {
-			switch v := v.(*SerializableLanguageModel); i {
-			case 0:
-				return &v.state
-			case 1:
-				return &v.sizeCache
-			case 2:
-				return &v.unknownFields
-			default:
-				return nil
-			}
-		}
-		file_model_proto_msgTypes[1].Exporter = func(v interface{}, i int) interface{} {
-			switch v := v.(*SerializableNgramSet); i {
-			case 0:
-				return &v.state
-			case 1:
-				return &v.sizeCache
-			case 2:
-				return &v.unknownFields
-			default:
-				return nil
-			}
-		}
-	}
-	type x struct{}
-	out := protoimpl.TypeBuilder{
-		File: protoimpl.DescBuilder{
-			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
-			RawDescriptor: file_model_proto_rawDesc,
-			NumEnums:      1,
-			NumMessages:   2,
-			NumExtensions: 0,
-			NumServices:   0,
-		},
-		GoTypes:           file_model_proto_goTypes,
-		DependencyIndexes: file_model_proto_depIdxs,
-		EnumInfos:         file_model_proto_enumTypes,
-		MessageInfos:      file_model_proto_msgTypes,
-	}.Build()
-	File_model_proto = out.File
-	file_model_proto_rawDesc = nil
-	file_model_proto_goTypes = nil
-	file_model_proto_depIdxs = nil
-}
+func init()                  { file_model_proto_init() }
+func file_model_proto_init() { _ = "STUB: not implemented"; return }

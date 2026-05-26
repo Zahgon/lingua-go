@@ -18,17 +18,15 @@ package main
 
 import (
 	"fmt"
-	"github.com/abadojack/whatlanggo"
-	"github.com/jmhodges/gocld3/cld3"
-	"github.com/pemistahl/lingua-go"
-	"math"
 	"math/big"
 	"os"
 	"path/filepath"
-	"sort"
 	"strings"
 	"time"
-	"unicode/utf8"
+
+	"github.com/abadojack/whatlanggo"
+	"github.com/jmhodges/gocld3/cld3"
+	"github.com/pemistahl/lingua-go"
 )
 
 var zero = big.NewRat(0, 1)
@@ -48,188 +46,58 @@ type statistic struct {
 }
 
 func newDetectorStatistics() detectorStatistics {
-	return detectorStatistics{
-		singleWordStatistic: newStatistic(),
-		wordPairStatistic:   newStatistic(),
-		sentenceStatistic:   newStatistic(),
-		averageAccuracies:   make(map[lingua.Language]*big.Rat),
-	}
+	_ = "STUB: not implemented"
+	return *new(detectorStatistics)
 }
 
-func newStatistic() statistic {
-	return statistic{
-		languageCounts:     make(map[lingua.Language]int),
-		languageAccuracies: make(map[lingua.Language]*big.Rat),
-		entityCount:        0,
-		entityLengthCount:  0,
-	}
-}
+func newStatistic() statistic { _ = "STUB: not implemented"; return *new(statistic) }
 
 func (ds *detectorStatistics) addSingleWordCounts(language lingua.Language, singleWord string) {
-	ds.singleWordStatistic.addLanguageCount(language)
-	ds.singleWordStatistic.addEntityCount()
-	ds.singleWordStatistic.addEntityLengthCount(singleWord)
+	_ = "STUB: not implemented"
+	return
 }
 
 func (ds *detectorStatistics) addWordPairCounts(language lingua.Language, wordPair string) {
-	ds.wordPairStatistic.addLanguageCount(language)
-	ds.wordPairStatistic.addEntityCount()
-	ds.wordPairStatistic.addEntityLengthCount(wordPair)
+	_ = "STUB: not implemented"
+	return
 }
 
 func (ds *detectorStatistics) addSentenceCounts(language lingua.Language, sentence string) {
-	ds.sentenceStatistic.addLanguageCount(language)
-	ds.sentenceStatistic.addEntityCount()
-	ds.sentenceStatistic.addEntityLengthCount(sentence)
+	_ = "STUB: not implemented"
+	return
 }
 
-func (ds *detectorStatistics) computeAccuracyValues() {
-	ds.singleWordStatistic.mapCountsToAccuracyValues()
-	ds.wordPairStatistic.mapCountsToAccuracyValues()
-	ds.sentenceStatistic.mapCountsToAccuracyValues()
-}
+func (ds *detectorStatistics) computeAccuracyValues() { _ = "STUB: not implemented"; return }
 
 func (ds *detectorStatistics) createReportData(language lingua.Language) string {
-	singleWordAccuracy, singleWordReport := ds.singleWordStatistic.createReportData(language, "single words")
-	wordPairAccuracy, wordPairReport := ds.wordPairStatistic.createReportData(language, "word pairs")
-	sentenceAccuracy, sentenceReport := ds.sentenceStatistic.createReportData(language, "sentences")
-	sum := big.NewRat(0, 1)
-	sum = sum.Add(sum, singleWordAccuracy)
-	sum = sum.Add(sum, wordPairAccuracy)
-	sum = sum.Add(sum, sentenceAccuracy)
-	averageAccuracy := sum.Quo(sum, big.NewRat(3, 1))
-	ds.averageAccuracies[language] = averageAccuracy
-
-	if averageAccuracy.Cmp(zero) == 0 {
-		return ""
-	}
-
-	averageFloatAccuracy, _ := averageAccuracy.Float64()
-
-	return fmt.Sprintf(
-		"##### %s #####\n\n>>> Accuracy on average: %.2f%%\n\n%s\n%s\n%s\n",
-		language,
-		averageFloatAccuracy*100,
-		singleWordReport,
-		wordPairReport,
-		sentenceReport,
-	)
+	_ = "STUB: not implemented"
+	return ""
 }
 
 func (ds *detectorStatistics) createAggregatedReportRow(language lingua.Language) string {
-	var averageAccuracyColumn string
-	accuracy, exists := ds.averageAccuracies[language]
-	if exists && accuracy.Cmp(zero) == 1 {
-		floatAccuracy, _ := accuracy.Float64()
-		averageAccuracyColumn = fmt.Sprintf("%.0f", floatAccuracy*100)
-	} else {
-		averageAccuracyColumn = "NaN"
-	}
-
-	var singleWordsAccuracyColumn string
-	accuracy, exists = ds.singleWordStatistic.languageAccuracies[language]
-	if exists && accuracy.Cmp(zero) == 1 {
-		floatAccuracy, _ := accuracy.Float64()
-		singleWordsAccuracyColumn = fmt.Sprintf("%.0f", floatAccuracy*100)
-	} else {
-		singleWordsAccuracyColumn = "NaN"
-	}
-
-	var wordPairsAccuracyColumn string
-	accuracy, exists = ds.wordPairStatistic.languageAccuracies[language]
-	if exists && accuracy.Cmp(zero) == 1 {
-		floatAccuracy, _ := accuracy.Float64()
-		wordPairsAccuracyColumn = fmt.Sprintf("%.0f", floatAccuracy*100)
-	} else {
-		wordPairsAccuracyColumn = "NaN"
-	}
-
-	var sentencesAccuracyColumn string
-	accuracy, exists = ds.sentenceStatistic.languageAccuracies[language]
-	if exists && accuracy.Cmp(zero) == 1 {
-		floatAccuracy, _ := accuracy.Float64()
-		sentencesAccuracyColumn = fmt.Sprintf("%.0f", floatAccuracy*100)
-	} else {
-		sentencesAccuracyColumn = "NaN"
-	}
-
-	return fmt.Sprintf(
-		"%s,%s,%s,%s",
-		averageAccuracyColumn,
-		singleWordsAccuracyColumn,
-		wordPairsAccuracyColumn,
-		sentencesAccuracyColumn,
-	)
+	_ = "STUB: not implemented"
+	return ""
 }
 
-func (s *statistic) addLanguageCount(language lingua.Language) {
-	if _, exists := s.languageCounts[language]; !exists {
-		s.languageCounts[language] = 0
-	}
-	s.languageCounts[language] += 1
-}
+func (s *statistic) addLanguageCount(language lingua.Language) { _ = "STUB: not implemented"; return }
 
-func (s *statistic) addEntityCount() {
-	s.entityCount += 1
-}
+func (s *statistic) addEntityCount() { _ = "STUB: not implemented"; return }
 
-func (s *statistic) addEntityLengthCount(entity string) {
-	s.entityLengthCount += utf8.RuneCountInString(entity)
-}
+func (s *statistic) addEntityLengthCount(entity string) { _ = "STUB: not implemented"; return }
 
-func (s *statistic) mapCountsToAccuracyValues() {
-	sumOfCounts := 0
-	for _, count := range s.languageCounts {
-		sumOfCounts += count
-	}
-	for language, count := range s.languageCounts {
-		s.languageAccuracies[language] = big.NewRat(int64(count), int64(sumOfCounts))
-	}
-}
+func (s *statistic) mapCountsToAccuracyValues() { _ = "STUB: not implemented"; return }
 
 func (s *statistic) createReportData(
 	language lingua.Language,
 	description string,
 ) (*big.Rat, string) {
-	accuracy, exists := s.languageAccuracies[language]
-	if !exists {
-		accuracy = zero
-	}
-	averageLength := int(math.Round(float64(s.entityLengthCount) / float64(s.entityCount)))
-	floatAccuracy, _ := accuracy.Float64()
-	report := fmt.Sprintf(
-		">> Detection of %d %s (average length: %d chars)\nAccuracy: %.2f%%\nErroneously classified as %s\n",
-		s.entityCount,
-		description,
-		averageLength,
-		floatAccuracy*100,
-		s.formatLanguageAccuracies(language),
-	)
-	return accuracy, report
+	_ = "STUB: not implemented"
+	return nil, ""
 }
 
 func (s *statistic) formatLanguageAccuracies(language lingua.Language) string {
-	var languages []lingua.Language
-	for currentLanguage := range s.languageAccuracies {
-		if currentLanguage != language {
-			languages = append(languages, currentLanguage)
-		}
-	}
-	sort.Slice(languages, func(i, j int) bool {
-		firstLanguage, secondLanguage := languages[i], languages[j]
-		firstAccuracy, secondAccuracy := s.languageAccuracies[firstLanguage], s.languageAccuracies[secondLanguage]
-		if firstAccuracy.Cmp(secondAccuracy) == 0 {
-			return firstLanguage < secondLanguage
-		}
-		return firstAccuracy.Cmp(secondAccuracy) == 1
-	})
-	var reports []string
-	for _, currentLanguage := range languages {
-		accuracy, _ := s.languageAccuracies[currentLanguage].Float64()
-		report := fmt.Sprintf("%s: %.2f%%", currentLanguage, accuracy*100)
-		reports = append(reports, report)
-	}
-	return strings.Join(reports, ", ")
+	_ = "STUB: not implemented"
+	return ""
 }
 
 func main() {
@@ -459,146 +327,16 @@ func main() {
 }
 
 func getFileContent(testDataDirectory, subdirectory string, language lingua.Language) []string {
-	testDataFileName := fmt.Sprintf("%s.txt", strings.ToLower(language.IsoCode639_1().String()))
-	testDataFilePath := filepath.Join(testDataDirectory, subdirectory, testDataFileName)
-	testData, err := os.ReadFile(testDataFilePath)
-	if err != nil {
-		panic(err.Error())
-	}
-	lines := strings.Split(string(testData), "\n")
-	var filteredLines []string
-
-	for _, line := range lines {
-		if utf8.RuneCountInString(strings.TrimSpace(line)) > 0 {
-			filteredLines = append(filteredLines, line)
-		}
-	}
-	return filteredLines
+	_ = "STUB: not implemented"
+	return nil
 }
 
 func mapCld3ToLingua(isoCode string) lingua.Language {
-	for _, language := range lingua.AllLanguages() {
-		linguaIsoCode := strings.ToLower(language.IsoCode639_1().String())
-		if linguaIsoCode == isoCode {
-			return language
-		}
-	}
-	return lingua.Unknown
+	_ = "STUB: not implemented"
+	return *new(lingua.Language)
 }
 
 func mapWhatlangToLingua(language whatlanggo.Lang) lingua.Language {
-	switch language {
-	case whatlanggo.Afr:
-		return lingua.Afrikaans
-	case whatlanggo.Arb:
-		return lingua.Arabic
-	case whatlanggo.Azj:
-		return lingua.Azerbaijani
-	case whatlanggo.Bel:
-		return lingua.Belarusian
-	case whatlanggo.Ben:
-		return lingua.Bengali
-	case whatlanggo.Bul:
-		return lingua.Bulgarian
-	case whatlanggo.Ces:
-		return lingua.Czech
-	case whatlanggo.Cmn:
-		return lingua.Chinese
-	case whatlanggo.Dan:
-		return lingua.Danish
-	case whatlanggo.Deu:
-		return lingua.German
-	case whatlanggo.Ell:
-		return lingua.Greek
-	case whatlanggo.Eng:
-		return lingua.English
-	case whatlanggo.Epo:
-		return lingua.Esperanto
-	case whatlanggo.Est:
-		return lingua.Estonian
-	case whatlanggo.Fin:
-		return lingua.Finnish
-	case whatlanggo.Fra:
-		return lingua.French
-	case whatlanggo.Guj:
-		return lingua.Gujarati
-	case whatlanggo.Heb:
-		return lingua.Hebrew
-	case whatlanggo.Hin:
-		return lingua.Hindi
-	case whatlanggo.Hrv:
-		return lingua.Croatian
-	case whatlanggo.Hun:
-		return lingua.Hungarian
-	case whatlanggo.Ind:
-		return lingua.Indonesian
-	case whatlanggo.Ita:
-		return lingua.Italian
-	case whatlanggo.Jpn:
-		return lingua.Japanese
-	case whatlanggo.Kat:
-		return lingua.Georgian
-	case whatlanggo.Kor:
-		return lingua.Korean
-	case whatlanggo.Lav:
-		return lingua.Latvian
-	case whatlanggo.Lit:
-		return lingua.Lithuanian
-	case whatlanggo.Mar:
-		return lingua.Marathi
-	case whatlanggo.Mkd:
-		return lingua.Macedonian
-	case whatlanggo.Nld:
-		return lingua.Dutch
-	case whatlanggo.Nno:
-		return lingua.Nynorsk
-	case whatlanggo.Nob:
-		return lingua.Bokmal
-	case whatlanggo.Pan:
-		return lingua.Punjabi
-	case whatlanggo.Pes:
-		return lingua.Persian
-	case whatlanggo.Pol:
-		return lingua.Polish
-	case whatlanggo.Por:
-		return lingua.Portuguese
-	case whatlanggo.Ron:
-		return lingua.Romanian
-	case whatlanggo.Rus:
-		return lingua.Russian
-	case whatlanggo.Slv:
-		return lingua.Slovene
-	case whatlanggo.Sna:
-		return lingua.Shona
-	case whatlanggo.Som:
-		return lingua.Somali
-	case whatlanggo.Spa:
-		return lingua.Spanish
-	case whatlanggo.Srp:
-		return lingua.Serbian
-	case whatlanggo.Swe:
-		return lingua.Swedish
-	case whatlanggo.Tam:
-		return lingua.Tamil
-	case whatlanggo.Tel:
-		return lingua.Telugu
-	case whatlanggo.Tgl:
-		return lingua.Tagalog
-	case whatlanggo.Tha:
-		return lingua.Thai
-	case whatlanggo.Tur:
-		return lingua.Turkish
-	case whatlanggo.Ukr:
-		return lingua.Ukrainian
-	case whatlanggo.Urd:
-		return lingua.Urdu
-	case whatlanggo.Vie:
-		return lingua.Vietnamese
-	case whatlanggo.Yor:
-		return lingua.Yoruba
-	case whatlanggo.Zul:
-		return lingua.Zulu
-	default:
-		return lingua.Unknown
-	}
+	_ = "STUB: not implemented"
+	return *new(lingua.Language)
 }

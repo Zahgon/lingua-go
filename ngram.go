@@ -16,51 +16,14 @@
 
 package lingua
 
-import (
-	"fmt"
-	"unicode/utf8"
-)
-
 type ngram struct {
 	value string
 }
 
-func newNgram(value string) ngram {
-	charCount := utf8.RuneCountInString(value)
-	if charCount > maxNgramLength {
-		panic(fmt.Sprintf("length %v of ngram '%v' is greater than %v", charCount, value, maxNgramLength))
-	}
-	return ngram{value: value}
-}
+func newNgram(value string) ngram { _ = "STUB: not implemented"; return *new(ngram) }
 
-func getNgramNameByLength(ngramLength int) string {
-	switch ngramLength {
-	case 1:
-		return "unigram"
-	case 2:
-		return "bigram"
-	case 3:
-		return "trigram"
-	case 4:
-		return "quadrigram"
-	case 5:
-		return "fivegram"
-	default:
-		panic(fmt.Sprintf("ngram length %v is not in range 1..5", ngramLength))
-	}
-}
+func getNgramNameByLength(ngramLength int) string { _ = "STUB: not implemented"; return "" }
 
-func (n ngram) rangeOfLowerOrderNgrams() []ngram {
-	var ngrams []ngram
-	chars := []rune(n.value)
+func (n ngram) rangeOfLowerOrderNgrams() []ngram { _ = "STUB: not implemented"; return nil }
 
-	for i := len(chars); i > 0; i-- {
-		ngrams = append(ngrams, newNgram(string(chars[:i])))
-	}
-
-	return ngrams
-}
-
-func (n ngram) String() string {
-	return n.value
-}
+func (n ngram) String() string { _ = "STUB: not implemented"; return "" }

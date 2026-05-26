@@ -17,7 +17,6 @@
 package lingua
 
 import (
-	"fmt"
 	"regexp"
 )
 
@@ -44,78 +43,19 @@ const (
 	thai
 )
 
-func (alphabet alphabet) matches(text string) bool {
-	switch alphabet {
-	case arabic:
-		return arabicChars.MatchString(text)
-	case armenian:
-		return armenianChars.MatchString(text)
-	case bengali:
-		return bengaliChars.MatchString(text)
-	case cyrillic:
-		return cyrillicChars.MatchString(text)
-	case devanagari:
-		return devanagariChars.MatchString(text)
-	case georgian:
-		return georgianChars.MatchString(text)
-	case greek:
-		return greekChars.MatchString(text)
-	case gujarati:
-		return gujaratiChars.MatchString(text)
-	case gurmukhi:
-		return gurmukhiChars.MatchString(text)
-	case han:
-		return hanChars.MatchString(text)
-	case hangul:
-		return hangulChars.MatchString(text)
-	case hebrew:
-		return hebrewChars.MatchString(text)
-	case hiragana:
-		return hiraganaChars.MatchString(text)
-	case katakana:
-		return katakanaChars.MatchString(text)
-	case latin:
-		return latinChars.MatchString(text)
-	case tamil:
-		return tamilChars.MatchString(text)
-	case telugu:
-		return teluguChars.MatchString(text)
-	case thai:
-		return thaiChars.MatchString(text)
-	default:
-		return false
-	}
-}
+func (alphabet alphabet) matches(text string) bool { _ = "STUB: not implemented"; return false }
 
 func (alphabet alphabet) supportedLanguages() (languages []Language) {
-	for _, language := range AllLanguages() {
-		for _, script := range language.alphabets() {
-			if script == alphabet {
-				languages = append(languages, language)
-			}
-		}
-	}
-	return
+	_ = "STUB: not implemented"
+	return nil
 }
 
 func allAlphabetsSupportingSingleLanguage() map[alphabet]Language {
-	alphabets := make(map[alphabet]Language)
-	for _, alphabet := range allAlphabets() {
-		supportedLanguages := alphabet.supportedLanguages()
-		if len(supportedLanguages) == 1 {
-			alphabets[alphabet] = supportedLanguages[0]
-		}
-	}
-	return alphabets
+	_ = "STUB: not implemented"
+	return nil
 }
 
-func allAlphabets() []alphabet {
-	alphabets := make([]alphabet, thai+1)
-	for i := 0; i <= int(thai); i++ {
-		alphabets[i] = alphabet(i)
-	}
-	return alphabets
-}
+func allAlphabets() []alphabet { _ = "STUB: not implemented"; return nil }
 
 var (
 	arabicChars     = createRegexp("Arabic")
@@ -138,6 +78,4 @@ var (
 	thaiChars       = createRegexp("Thai")
 )
 
-func createRegexp(charClass string) *regexp.Regexp {
-	return regexp.MustCompile(fmt.Sprintf("^\\p{%v}+$", charClass))
-}
+func createRegexp(charClass string) *regexp.Regexp { _ = "STUB: not implemented"; return nil }

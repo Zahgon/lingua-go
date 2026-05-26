@@ -34,29 +34,16 @@ type confidenceValue struct {
 type confidenceValueSlice []ConfidenceValue
 
 func newConfidenceValue(language Language, value float64) ConfidenceValue {
-	return confidenceValue{language, value}
+	_ = "STUB: not implemented"
+	return *new(ConfidenceValue)
 }
 
-func (c confidenceValue) Language() Language {
-	return c.language
-}
+func (c confidenceValue) Language() Language { _ = "STUB: not implemented"; return *new(Language) }
 
-func (c confidenceValue) Value() float64 {
-	return c.value
-}
+func (c confidenceValue) Value() float64 { _ = "STUB: not implemented"; return 0 }
 
-func (c confidenceValueSlice) Len() int {
-	return len(c)
-}
+func (c confidenceValueSlice) Len() int { _ = "STUB: not implemented"; return 0 }
 
-func (c confidenceValueSlice) Less(i, j int) bool {
-	first, second := c[i], c[j]
-	if first.Value() == second.Value() {
-		return first.Language() < second.Language()
-	}
-	return first.Value() > second.Value()
-}
+func (c confidenceValueSlice) Less(i, j int) bool { _ = "STUB: not implemented"; return false }
 
-func (c confidenceValueSlice) Swap(i, j int) {
-	c[i], c[j] = c[j], c[i]
-}
+func (c confidenceValueSlice) Swap(i, j int) { _ = "STUB: not implemented"; return }

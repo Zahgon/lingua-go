@@ -137,152 +137,96 @@ type languageDetectorBuilder struct {
 // NewLanguageDetectorBuilder returns a new instance that implements the
 // interface UnconfiguredLanguageDetectorBuilder.
 func NewLanguageDetectorBuilder() UnconfiguredLanguageDetectorBuilder {
-	return &languageDetectorBuilder{}
+	_ = "STUB: not implemented"
+	return *new(UnconfiguredLanguageDetectorBuilder)
 }
 
 func (builder *languageDetectorBuilder) FromAllLanguages() LanguageDetectorBuilder {
-	return builder.from(AllLanguages())
+	_ = "STUB: not implemented"
+	return *new(LanguageDetectorBuilder)
 }
 
 func (builder *languageDetectorBuilder) FromAllSpokenLanguages() LanguageDetectorBuilder {
-	return builder.from(AllSpokenLanguages())
+	_ = "STUB: not implemented"
+	return *new(LanguageDetectorBuilder)
 }
 
 func (builder *languageDetectorBuilder) FromAllLanguagesWithArabicScript() LanguageDetectorBuilder {
-	return builder.from(AllLanguagesWithArabicScript())
+	_ = "STUB: not implemented"
+	return *new(LanguageDetectorBuilder)
 }
 
 func (builder *languageDetectorBuilder) FromAllLanguagesWithCyrillicScript() LanguageDetectorBuilder {
-	return builder.from(AllLanguagesWithCyrillicScript())
+	_ = "STUB: not implemented"
+	return *new(LanguageDetectorBuilder)
 }
 
 func (builder *languageDetectorBuilder) FromAllLanguagesWithDevanagariScript() LanguageDetectorBuilder {
-	return builder.from(AllLanguagesWithDevanagariScript())
+	_ = "STUB: not implemented"
+	return *new(LanguageDetectorBuilder)
 }
 
 func (builder *languageDetectorBuilder) FromAllLanguagesWithLatinScript() LanguageDetectorBuilder {
-	return builder.from(AllLanguagesWithLatinScript())
+	_ = "STUB: not implemented"
+	return *new(LanguageDetectorBuilder)
 }
 
 func (builder *languageDetectorBuilder) FromAllLanguagesWithout(languages ...Language) LanguageDetectorBuilder {
-	languagesToLoad := AllLanguages()
-	for _, languageToRemove := range languages {
-		for i, currentLanguage := range languagesToLoad {
-			if currentLanguage == languageToRemove {
-				languagesToLoad = append(languagesToLoad[:i], languagesToLoad[i+1:]...)
-				break
-			}
-		}
-	}
-	if len(languagesToLoad) < 2 {
-		panic(missingLanguageMessage)
-	}
-	return builder.from(languagesToLoad)
+	_ = "STUB: not implemented"
+	return *new(LanguageDetectorBuilder)
 }
 
 func (builder *languageDetectorBuilder) FromLanguages(languages ...Language) LanguageDetectorBuilder {
-	for i, language := range languages {
-		if language == Unknown {
-			languages = append(languages[:i], languages[i+1:]...)
-			break
-		}
-	}
-	if len(languages) < 2 {
-		panic(missingLanguageMessage)
-	}
-	return builder.from(languages)
+	_ = "STUB: not implemented"
+	return *new(LanguageDetectorBuilder)
 }
 
 func (builder *languageDetectorBuilder) FromIsoCodes639_1(isoCodes ...IsoCode639_1) LanguageDetectorBuilder {
-	for i, isoCode := range isoCodes {
-		if isoCode == UnknownIsoCode639_1 {
-			isoCodes = append(isoCodes[:i], isoCodes[i+1:]...)
-			break
-		}
-	}
-	if len(isoCodes) < 2 {
-		panic(missingLanguageMessage)
-	}
-	var languages []Language
-	for _, isoCode := range isoCodes {
-		languages = append(languages, GetLanguageFromIsoCode639_1(isoCode))
-	}
-	return builder.from(languages)
+	_ = "STUB: not implemented"
+	return *new(LanguageDetectorBuilder)
 }
 
 func (builder *languageDetectorBuilder) FromIsoCodes639_3(isoCodes ...IsoCode639_3) LanguageDetectorBuilder {
-	for i, isoCode := range isoCodes {
-		if isoCode == UnknownIsoCode639_3 {
-			isoCodes = append(isoCodes[:i], isoCodes[i+1:]...)
-			break
-		}
-	}
-	if len(isoCodes) < 2 {
-		panic(missingLanguageMessage)
-	}
-	var languages []Language
-	for _, isoCode := range isoCodes {
-		languages = append(languages, GetLanguageFromIsoCode639_3(isoCode))
-	}
-	return builder.from(languages)
+	_ = "STUB: not implemented"
+	return *new(LanguageDetectorBuilder)
 }
 
 func (builder *languageDetectorBuilder) WithMinimumRelativeDistance(distance float64) LanguageDetectorBuilder {
-	if distance < 0.0 || distance > 0.99 {
-		panic("Minimum relative distance must lie in between 0.0 and 0.99")
-	}
-	builder.minimumRelativeDistance = distance
-	return builder
+	_ = "STUB: not implemented"
+	return *new(LanguageDetectorBuilder)
 }
 
 func (builder *languageDetectorBuilder) WithPreloadedLanguageModels() LanguageDetectorBuilder {
-	builder.isEveryLanguageModelPreloaded = true
-	return builder
+	_ = "STUB: not implemented"
+	return *new(LanguageDetectorBuilder)
 }
 
 func (builder *languageDetectorBuilder) WithLowAccuracyMode() LanguageDetectorBuilder {
-	builder.isLowAccuracyModeEnabled = true
-	return builder
+	_ = "STUB: not implemented"
+	return *new(LanguageDetectorBuilder)
 }
 
 func (builder *languageDetectorBuilder) Build() LanguageDetector {
-	return newLanguageDetector(
-		builder.languages,
-		builder.minimumRelativeDistance,
-		builder.isEveryLanguageModelPreloaded,
-		builder.isLowAccuracyModeEnabled,
-	)
+	_ = "STUB: not implemented"
+	return *new(LanguageDetector)
 }
 
 func (builder *languageDetectorBuilder) getLanguages() []Language {
-	return builder.languages
+	_ = "STUB: not implemented"
+	return nil
 }
 
 func (builder *languageDetectorBuilder) getMinimumRelativeDistance() float64 {
-	return builder.minimumRelativeDistance
+	_ = "STUB: not implemented"
+	return 0
 }
 
 func (builder *languageDetectorBuilder) from(languages []Language) LanguageDetectorBuilder {
-	builder.languages = removeDuplicateLanguages(languages)
-	builder.minimumRelativeDistance = 0.0
-	builder.isEveryLanguageModelPreloaded = false
-	builder.isLowAccuracyModeEnabled = false
-	return builder
+	_ = "STUB: not implemented"
+	return *new(LanguageDetectorBuilder)
 }
 
 func removeDuplicateLanguages(languages []Language) []Language {
-	languageSet := make(map[Language]struct{})
-	for _, language := range languages {
-		_, exists := languageSet[language]
-		if !exists {
-			languageSet[language] = struct{}{}
-		}
-	}
-	languageKeys := make([]Language, len(languageSet))
-	i := 0
-	for k := range languageSet {
-		languageKeys[i] = k
-		i++
-	}
-	return languageKeys
+	_ = "STUB: not implemented"
+	return nil
 }
